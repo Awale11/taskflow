@@ -13,7 +13,7 @@
     "better-auth": "^1.7.27",
     "mongodb": "^7.9.1",
     "mongoose": "^9.12.2",
-    "next": "15.4.2",
+    "next": "15.4.10",
     "pusher": "^5.3.4",
     "pusher-js": "^8.6.0",
     "react": "19.1.0",
