@@ -204,7 +204,9 @@ export default function TaskList({
 
       <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200">
         {tasks.slice(0, 5).map((task) => (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div 
+          key={task._id}
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             {/* Left side: Task information */}
             <div className="flex-1 min-w-0 border border-gray-300 rounded-xl px-4 py-2 mt-2 ">
               <h3 className="text-lg font-semibold text-gray-800">

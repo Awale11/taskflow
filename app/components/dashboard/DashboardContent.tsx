@@ -177,7 +177,7 @@ export default function DashboardContent({
                 </h2>
 
                 <p className="text-gray-500 mt-2">
-                  Here's what's happening with your tasks today.
+                  Here is what is happening with your tasks today.
                 </p>
               </div>
 
