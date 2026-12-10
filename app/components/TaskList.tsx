@@ -16,7 +16,6 @@ interface TaskListProps {
 
 import React, { useState } from "react";
 
-
 export default function TaskList({
   tasks,
   onTaskUpdated,
@@ -203,58 +202,64 @@ export default function TaskList({
       )}
 
       <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200">
-        {tasks.slice(0, 5).map((task) => (
-          <div 
-          key={task._id}
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            {/* Left side: Task information */}
-            <div className="flex-1 min-w-0 border border-gray-300 rounded-xl px-4 py-2 mt-2 ">
-              <h3 className="text-lg font-semibold text-gray-800">
-                {task.title}
-              </h3>
+        {tasks.length === 0 ? (
+          <p className="text-center text-gray-500 py-8">
+            No tasks yet. Create your first task!
+          </p>
+        ) : (
+          tasks.slice(0, 5).map((task) => (
+            <div
+              key={task._id}
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              {/* Left side: Task information */}
+              <div className="flex-1 min-w-0 border border-gray-300 rounded-xl px-4 py-2 mt-2 ">
+                <h3 className="text-lg font-semibold text-gray-800">
+                  {task.title}
+                </h3>
 
-              <p className="text-sm text-gray-500 mt-1">
-                {task.description || "No description"}
-              </p>
-              
-            
-              {/* Status badge */}
-              <span
-                className={`inline-block mt-3 px-3 py-1 rounded-full text-xs font-semibold  ${
-                  task.status === "completed"
-                    ? "bg-green-100 text-green-700"
-                    : task.status === "in-progress"
-                      ? "bg-blue-100 text-blue-700"
-                      : "bg-yellow-100 text-yellow-700"
-                }`}
-              >
-                {task.status === "in-progress"
-                  ? "In Progress"
-                  : task.status === "completed"
-                    ? "Completed"
-                    : "Pending"}
-              </span>
+                <p className="text-sm text-gray-500 mt-1">
+                  {task.description || "No description"}
+                </p>
+
+                {/* Status badge */}
+                <span
+                  className={`inline-block mt-3 px-3 py-1 rounded-full text-xs font-semibold  ${
+                    task.status === "completed"
+                      ? "bg-green-100 text-green-700"
+                      : task.status === "in-progress"
+                        ? "bg-blue-100 text-blue-700"
+                        : "bg-yellow-100 text-yellow-700"
+                  }`}
+                >
+                  {task.status === "in-progress"
+                    ? "In Progress"
+                    : task.status === "completed"
+                      ? "Completed"
+                      : "Pending"}
+                </span>
+              </div>
+
+              {/* Right side: Actions */}
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  onClick={() => setEditingTask(task)}
+                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 cursor-pointer"
+                >
+                  Edit
+                </button>
+
+                <button
+                  onClick={() => handleDeleteTask(task._id)}
+                  disabled={deletingTaskId === task._id}
+                  className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50 cursor-pointer"
+                >
+                  {deletingTaskId === task._id ? "Deleting..." : "Delete"}
+                </button>
+              </div>
             </div>
-
-            {/* Right side: Actions */}
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                onClick={() => setEditingTask(task)}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 cursor-pointer"
-              >
-                Edit
-              </button>
-
-              <button
-                onClick={() => handleDeleteTask(task._id)}
-                disabled={deletingTaskId === task._id}
-                className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50 cursor-pointer"
-              >
-                {deletingTaskId === task._id ? "Deleting..." : "Delete"}
-              </button>
-            </div>
-          </div>
-        ))}
+          ))
+        )}
       </div>
     </div>
   );
