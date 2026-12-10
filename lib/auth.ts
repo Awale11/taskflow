@@ -14,6 +14,11 @@ export const auth = betterAuth({
         client
     }),
 
+    trustedOrigins: [
+        'http://localhost:3000',
+        'https://taskflow-awale12.vercel.app'
+    ],
+
     //email ve şifreyle kayıt ve giriş sistemini etkinleştiriyoruz.
     emailAndPassword: {
         enabled: true

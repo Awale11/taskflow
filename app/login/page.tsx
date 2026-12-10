@@ -1,5 +1,6 @@
 "use client";
 import { authClient } from "@/lib/auth-client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 
@@ -65,7 +66,7 @@ export default function LoginPage() {
           />
 
           {error && <p className="text-red-600 text-sm mt-2">{error}</p>}
-          
+
           <button
             className="flex-1 bg-rose-600 text-white px-4 py-2 rounded-md hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors mt-2 cursor-pointer"
             type="submit"
@@ -73,6 +74,16 @@ export default function LoginPage() {
           >
             {loading ? "Login..." : "Login"}
           </button>
+
+          <div className="mt-6 text-center">
+            <p className="text-m text-gray-600">Dont have an account?</p>
+            <Link
+              href="/register"
+              className="mt-2 inline-block rounded-lg bg-blue-600 px-6 py-2 text-sm font-medium text-white hover:bg-blue-700 transition"
+            >
+              Sign Up
+            </Link>
+          </div>
         </form>
       </div>
     </div>
